@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -63,6 +64,9 @@ fun TelaCadastro (navegacao: NavController) {
                 TextField(
                     value = nome,
                     onValueChange = { nome = it },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Next
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -79,7 +83,8 @@ fun TelaCadastro (navegacao: NavController) {
                         cpf = it.filter { c -> c.isDigit() }.take(11)
                     },
                     keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Number
+                        keyboardType = KeyboardType.Number,
+                        imeAction = ImeAction.Next
                     ),
                     visualTransformation = CpfVisualTransformation(),
                     modifier = Modifier.fillMaxWidth(),
@@ -96,7 +101,8 @@ fun TelaCadastro (navegacao: NavController) {
                     value = email,
                     onValueChange = { email = it },
                     keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Email
+                        keyboardType = KeyboardType.Email,
+                        imeAction = ImeAction.Next
                     ),
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -112,6 +118,9 @@ fun TelaCadastro (navegacao: NavController) {
                     value = senha,
                     onValueChange = { senha = it },
                     visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Go
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 )
             }
